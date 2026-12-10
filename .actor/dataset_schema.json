@@ -1,0 +1,98 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "OSS Adoption & Health Traction Signals",
+      "transformation": {
+        "fields": [
+          "repo",
+          "ecosystem",
+          "package_name",
+          "overall_score",
+          "health_grade",
+          "traction_tier",
+          "adoption_velocity_score",
+          "release_cadence_score",
+          "bus_factor_score",
+          "maintainer_responsiveness_score",
+          "stars",
+          "downloads_last_7d",
+          "downloads_last_30d",
+          "latest_release_tag",
+          "license_spdx",
+          "repo_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "repo": {
+            "label": "GitHub Repo",
+            "format": "text"
+          },
+          "ecosystem": {
+            "label": "Ecosystem",
+            "format": "text"
+          },
+          "package_name": {
+            "label": "Package",
+            "format": "text"
+          },
+          "overall_score": {
+            "label": "Overall (0-100)",
+            "format": "number"
+          },
+          "health_grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "traction_tier": {
+            "label": "Traction Tier",
+            "format": "text"
+          },
+          "adoption_velocity_score": {
+            "label": "Adoption (0-100)",
+            "format": "number"
+          },
+          "release_cadence_score": {
+            "label": "Cadence (0-100)",
+            "format": "number"
+          },
+          "bus_factor_score": {
+            "label": "Bus Factor (0-100)",
+            "format": "number"
+          },
+          "maintainer_responsiveness_score": {
+            "label": "Maintainer (0-100)",
+            "format": "number"
+          },
+          "stars": {
+            "label": "GitHub Stars",
+            "format": "number"
+          },
+          "downloads_last_7d": {
+            "label": "7d Downloads",
+            "format": "number"
+          },
+          "downloads_last_30d": {
+            "label": "30d Downloads",
+            "format": "number"
+          },
+          "latest_release_tag": {
+            "label": "Latest Release",
+            "format": "text"
+          },
+          "license_spdx": {
+            "label": "License",
+            "format": "text"
+          },
+          "repo_url": {
+            "label": "Repository URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

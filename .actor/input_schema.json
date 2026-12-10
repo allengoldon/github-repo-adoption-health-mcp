@@ -1,0 +1,134 @@
+{
+  "title": "GitHub, npm, PyPI & deps.dev OSS Adoption & Health Radar Input",
+  "description": "Evaluate open-source repositories and npm/PyPI packages using official unauthenticated public JSON APIs (api.github.com, api.npmjs.org, registry.npmjs.org, pypistats.org, pypi.org, api.deps.dev/v3alpha) with 0-100 OSS Adoption Velocity, Release Cadence, Bus-Factor Resilience, and Maintainer Responsiveness scoring.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "OSS Targets (GitHub Repos or npm/PyPI Packages)",
+      "type": "array",
+      "description": "List of targets in any format: 'owner/repo', 'https://github.com/owner/repo', 'npm:express', 'pypi:fastapi', or paired 'modelcontextprotocol/python-sdk|pypi:mcp'.",
+      "editor": "stringList",
+      "default": [
+        "modelcontextprotocol/python-sdk",
+        "fastapi/fastapi",
+        "expressjs/express",
+        "pydantic/pydantic"
+      ],
+      "prefill": [
+        "modelcontextprotocol/python-sdk",
+        "fastapi/fastapi",
+        "expressjs/express",
+        "pydantic/pydantic"
+      ]
+    },
+    "githubRepos": {
+      "title": "Additional GitHub Repositories",
+      "type": "array",
+      "description": "Optional additional GitHub repositories (owner/repo or https://github.com/owner/repo).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "npmPackages": {
+      "title": "Additional npm Packages",
+      "type": "array",
+      "description": "Optional npm package names (for example: express, @modelcontextprotocol/sdk, zod) automatically linked to their GitHub repo via registry.npmjs.org and deps.dev.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "pypiPackages": {
+      "title": "Additional PyPI Packages",
+      "type": "array",
+      "description": "Optional PyPI package names (for example: fastapi, mcp, pydantic, httpx) automatically linked to their GitHub repo via pypi.org and deps.dev.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "includeCommitActivity": {
+      "title": "Fetch GitHub 52-Week Commit Activity",
+      "type": "boolean",
+      "description": "Query /repos/{owner}/{repo}/stats/commit_activity to measure 4w, 12w, and 52w commit velocity.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeCommunityProfile": {
+      "title": "Fetch GitHub Community Health Profile",
+      "type": "boolean",
+      "description": "Query /repos/{owner}/{repo}/community/profile for README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, and templates.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeContributors": {
+      "title": "Fetch Top Contributors (Zero-PII Bus Factor)",
+      "type": "boolean",
+      "description": "Query /repos/{owner}/{repo}/contributors?per_page=15 (public logins & counts only; emails strictly excluded) to calculate Bus-Factor Resilience.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeDepsDev": {
+      "title": "Fetch deps.dev v3alpha & OpenSSF Scorecard",
+      "type": "boolean",
+      "description": "Query api.deps.dev/v3alpha for project OpenSSF Scorecard checks, published versions, and dependency graph links.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includePackageDownloads": {
+      "title": "Fetch npm & PyPI Download Telemetry",
+      "type": "boolean",
+      "description": "Query api.npmjs.org/downloads/point/last-week & last-month and pypistats.org/api/packages/{pkg}/recent.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "sortBy": {
+      "title": "Result Sort Order",
+      "type": "string",
+      "description": "Sort scored OSS signals by overall_desc, adoption_desc, cadence_desc, bus_factor_asc, or stars_desc.",
+      "editor": "select",
+      "enum": [
+        "overall_desc",
+        "adoption_desc",
+        "cadence_desc",
+        "bus_factor_asc",
+        "stars_desc"
+      ],
+      "default": "overall_desc"
+    },
+    "minHealthScore": {
+      "title": "Minimum Overall Health Score (0-100)",
+      "type": "integer",
+      "description": "Optional filter to only emit signals with overall_score >= minHealthScore.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0
+    },
+    "maxRepos": {
+      "title": "Max Repositories to Analyze",
+      "type": "integer",
+      "description": "Maximum number of deduplicated targets evaluated per run (1-25) to keep unauthenticated GitHub rate usage polite.",
+      "editor": "number",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "userAgent": {
+      "title": "Custom Descriptive User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header for GitHub, npm, PyPI, and deps.dev API requests.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-repo-adoption-health-mcp"
+version = "0.1.0"
+description = "Zero-PII GitHub, npm, PyPI & deps.dev OSS Adoption Velocity, Release Cadence, Bus-Factor Resilience & Maintainer Responsiveness Radar Apify Actor and Hosted/Stdio MCP Server."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "github",
+  "npm",
+  "pypi",
+  "deps-dev",
+  "openssf-scorecard",
+  "oss-health",
+  "bus-factor",
+  "package-adoption",
+  "supply-chain",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: System :: Monitoring"
+]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<4.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/github-repo-adoption-health-mcp"
+Repository = "https://github.com/allengoldon/github-repo-adoption-health-mcp"
+Issues = "https://github.com/allengoldon/github-repo-adoption-health-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
+
+[project.scripts]
+github-repo-adoption-health-mcp = "src.main:main"
+oss-adoption-health-mcp = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

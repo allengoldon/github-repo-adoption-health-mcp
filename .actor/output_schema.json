@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OSS Adoption & Health Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "OSS Adoption Intelligence Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OSS_ADOPTION_BRIEF.md"
+    },
+    "signals": {
+      "type": "string",
+      "title": "Scored OSS Adoption & Health Signals Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

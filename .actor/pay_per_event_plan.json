@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when an OSS Adoption & Health Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "repo-telemetry-query",
+      "title": "Repository & Scorecard Telemetry Query",
+      "description": "Charged per repository telemetry bundle fetched from official api.github.com and api.deps.dev/v3alpha APIs.",
+      "priceUsd": 0.008,
+      "priceMicroUsd": 8000
+    },
+    {
+      "eventName": "package-downloads-lookup",
+      "title": "npm / PyPI Package Downloads Lookup",
+      "description": "Charged per package adoption download lookup via official api.npmjs.org or pypistats.org JSON APIs.",
+      "priceUsd": 0.004,
+      "priceMicroUsd": 4000
+    },
+    {
+      "eventName": "adoption-signal-emitted",
+      "title": "Scored OSS Adoption Signal Emitted",
+      "description": "Charged per Zero-PII scrubbed, 0-100 multi-pillar scored OSS Adoption & Health signal emitted.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    }
+  ]
+}
