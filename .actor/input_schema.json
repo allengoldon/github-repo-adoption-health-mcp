@@ -93,7 +93,8 @@
         "bus_factor_asc",
         "stars_desc"
       ],
-      "default": "overall_desc"
+      "default": "overall_desc",
+      "prefill": "overall_desc"
     },
     "minHealthScore": {
       "title": "Minimum Overall Health Score (0-100)",

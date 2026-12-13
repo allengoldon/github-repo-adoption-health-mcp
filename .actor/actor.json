@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "GitHub Repo, OpenSSF & npm/PyPI Health MCP",
+  "seoDescription": "Zero-config OSS due-diligence MCP combining GitHub activity, npm/PyPI downloads, and deps.dev OpenSSF Scorecards to score adoption, cadence, and bus factor.",
+  "categories": [
+    "MCP_SERVER",
+    "DEVELOPER_TOOLS",
+    "OPEN_SOURCE",
+    "AI"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }
