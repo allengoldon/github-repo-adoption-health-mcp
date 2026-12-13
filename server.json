@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allengoldon/github-repo-adoption-health-mcp",
+  "title": "GitHub, npm, PyPI & deps.dev OSS Adoption & Health Radar MCP",
+  "description": "OSS adoption, OpenSSF Scorecard, npm/PyPI downloads, and deps.dev dependency health MCP.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/devpulse_labs/github-repo-adoption-health-mcp",
+  "repository": {
+    "url": "https://github.com/allengoldon/github-repo-adoption-health-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?actors=devpulse_labs/github-repo-adoption-health-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> from apify.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
